@@ -62,28 +62,32 @@ function calcular() {
     let numero1 = Number(numeros[0]);
     let numero2 = Number(numeros[1]);
 
-    switch (operador) {
-        case "+":
-            resultado = numero1 + numero2;
-            break
-        case "-":
-            resultado = numero1 - numero2;
-            break
-        case "*":
-            resultado = numero1 * numero2;
-            break
-        case "/":
-            if (numero2 === 0) {
+    if (numero1 == "" || numero2 == "") {
+        display.textContent = "[ERRO]"
+    } else {
+        switch (operador) {
+            case "+":
+                resultado = numero1 + numero2;
+                break
+            case "-":
+                resultado = numero1 - numero2;
+                break
+            case "*":
+                resultado = numero1 * numero2;
+                break
+            case "/":
+                if (numero2 === 0) {
+                    display.textContent = "[ERRO]"
+                    return;
+                }
+                resultado = numero1 / numero2
+                break
+            default:
                 display.textContent = "[ERRO]"
                 return;
-            }
-            resultado = numero1 / numero2
-            break
-        default:
-            display.textContent = "[ERRO]"
-            return;
+        }
     }
-
+    
     let resultadoFormatado = parseFloat(resultado.toFixed(10));
     display.textContent = resultadoFormatado.toString().replace(".", ",")
 }
